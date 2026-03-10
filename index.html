@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Profile Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-github"></i>
+                <h1>GitHub Profile Finder</h1>
+            </div>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark/light mode">
+                <i class="fas fa-sun"></i>
+            </button>
+        </header>
+
+        <main>
+            <section class="search-section">
+                <form id="form">
+                    <div class="search-bar">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="search" placeholder="Enter a GitHub username..." autocomplete="off">
+                        <button type="submit" class="btn primary-btn">Search</button>
+                    </div>
+                </form>
+            </section>
+
+            <div id="message-container" class="message-container hidden"></div>
+
+            <div id="loading" class="loading-spinner hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <main-content id="main-content" class="hidden">
+                <section class="profile-section card">
+                    <div class="profile-header">
+                        <img id="avatar" src="" alt="User Avatar" class="avatar">
+                        <div class="profile-info-basic">
+                            <h2 id="name"></h2>
+                            <a id="username" href="" target="_blank" rel="noopener noreferrer"></a>
+                            <p id="joined" class="joined-date"></p>
+                        </div>
+                    </div>
+
+                    <div class="profile-body">
+                        <p id="bio" class="bio"></p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Repos</span>
+                                <span id="repos" class="stat-value"></span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Followers</span>
+                                <span id="followers" class="stat-value"></span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Following</span>
+                                <span id="following" class="stat-value"></span>
+                            </div>
+                        </div>
+
+                        <div class="profile-links">
+                            <div class="link-item" id="location-container">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="location"></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="repos-section">
+                    <h3 class="section-title">Public Repositories <span class="repo-badge" id="repo-count">0</span></h3>
+                    <div id="repos-grid" class="repos-grid">
+                        <!-- Repo cards will be injected here -->
+                    </div>
+                </section>
+            </main-content>
+        </main>
+
+        <footer>
+            <p>Built with the GitHub API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
